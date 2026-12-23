@@ -17,3 +17,6 @@ build/
 .DS_Store
 Thumbs.db
 *.log
+
+!AI-ML/visualizations/
+!AI-ML/visualizations/.gitkeep
