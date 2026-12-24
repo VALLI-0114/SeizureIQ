@@ -26,6 +26,20 @@ SeizureIQ is a research prototype that uses EEG signal analysis and machine lear
 ## Dataset
 CHB-MIT Scalp EEG Database (PhysioNet).
 
+### Dataset Download & Preprocessing
+1. Download the CHB-MIT 1.0.0 dataset:
+   ```powershell
+   python AI-ML/src/download_chbmit.py
+   ```
+2. Run the batch preprocessing pipeline (18 standardized channels, 256 Hz, 0.5–40 Hz bandpass + 60 Hz notch, 5s windows):
+   ```powershell
+   python AI-ML/src/batch_preprocess.py
+   ```
+3. Validate windows and generate patient-independent train/val/test splits:
+   ```powershell
+   python AI-ML/src/validate_and_split.py
+   ```
+
 ## Team
 1. Nandini – EEG Processing and AI/ML
 2. Pravallika – Backend, Database and LLM

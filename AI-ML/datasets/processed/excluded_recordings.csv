@@ -1,0 +1,14 @@
+patient_id,filename,dataset_relative_path,in_summary,annotation_status,annotation_available,seizure_event_count,has_seizure,complete_18_channels,duplicate_channels,channel_positions,summary_positions,edf_positions,first_standard_position,t8p8_mapping_status,eligible_for_standard_18ch,eligibility_reason
+chb12,chb12_27.edf,chbmit-1.0.0/chb12/chb12_27.edf,True,verified_from_summary,True,6,True,False,,,[],[],,MATCH,False,incomplete_standard_18_channels
+chb12,chb12_28.edf,chbmit-1.0.0/chb12/chb12_28.edf,True,verified_from_summary,True,1,True,False,,,[],[],,MATCH,False,incomplete_standard_18_channels
+chb12,chb12_29.edf,chbmit-1.0.0/chb12/chb12_29.edf,True,verified_from_summary,True,6,True,False,,,[],[],,MATCH,False,incomplete_standard_18_channels
+chb24,chb24_02.edf,chbmit-1.0.0/chb24/chb24_02.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_05.edf,chbmit-1.0.0/chb24/chb24_05.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_08.edf,chbmit-1.0.0/chb24/chb24_08.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_10.edf,chbmit-1.0.0/chb24/chb24_10.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_12.edf,chbmit-1.0.0/chb24/chb24_12.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_16.edf,chbmit-1.0.0/chb24/chb24_16.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_18.edf,chbmit-1.0.0/chb24/chb24_18.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_19.edf,chbmit-1.0.0/chb24/chb24_19.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_20.edf,chbmit-1.0.0/chb24/chb24_20.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified
+chb24,chb24_22.edf,chbmit-1.0.0/chb24/chb24_22.edf,False,unverified,False,0,False,False,,,,,,,False,not_in_summary_unverified;annotation_unavailable;incomplete_standard_18_channels;t8p8_mapping_not_verified

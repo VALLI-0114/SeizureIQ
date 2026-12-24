@@ -1,0 +1,11 @@
+patient_id,filename,has_seizure,seizure_events,total_seizure_sec,channels_verified,sfreq_hz,total_windows,seizure_windows,non_seizure_windows,boundary_discarded,max_amp_uv,non_finite,time_sec,peak_mem_mb
+chb16,chb16_16.edf,True,1,6.0,18,256.0,720,1,718,1,1488.42,False,23.756,514.37
+chb14,chb14_03.edf,True,1,14.0,18,256.0,720,2,717,1,882.27,False,6.389,460.72
+chb18,chb18_30.edf,True,1,30.0,18,256.0,720,5,713,2,958.58,False,6.092,460.72
+chb20,chb20_68.edf,True,1,39.0,18,256.0,433,7,424,2,929.51,False,3.544,282.0
+chb10,chb10_89.edf,True,1,54.0,18,256.0,1440,10,1428,2,1891.9,False,11.511,787.99
+chb01,chb01_01.edf,False,0,0.0,18,256.0,720,0,720,0,950.0,False,5.804,394.23
+chb02,chb02_01.edf,False,0,0.0,18,256.0,720,0,720,0,1146.65,False,2.633,394.23
+chb03,chb03_05.edf,False,0,0.0,18,256.0,720,0,720,0,919.53,False,2.541,394.23
+chb04,chb04_01.edf,False,0,0.0,18,256.0,2879,0,2879,0,1665.17,False,22.204,1575.27
+chb05,chb05_01.edf,False,0,0.0,18,256.0,722,0,722,0,1307.43,False,5.911,395.33
