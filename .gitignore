@@ -11,6 +11,7 @@ AI-ML/datasets/processed/
 AI-ML/datasets/siena/raw/
 AI-ML/datasets/siena/processed/
 AI-ML/datasets/siena/pilot/*.npz
+AI-ML/datasets/siena/features/*.npz
 AI-ML/datasets/siena/metadata/_backup_*/
 *.part
 node_modules/

@@ -1,0 +1,4 @@
+model,best_epoch,val_auc,val_f1,val_precision,val_recall,val_acc,train_time_sec
+CNN1D,6,0.9386,0.8344,0.9403,0.75,0.8932,7.91
+CNNLSTM,9,0.9378,0.809,0.766,0.8571,0.8547,8.31
+LightCNN1D,12,0.8781,0.7226,0.7887,0.6667,0.8162,2.45
