@@ -1,7 +1,7 @@
 """Stage 2, Task 2: Complete Exploratory Data Analysis (EDA) for preprocessed Siena Scalp EEG.
 
 Generates all 10+ visualizations mirroring CHB-MIT EDA under AI-ML/visualizations/siena/eda/
-and writes AI-ML/reports/siena/stage2/eda_report.md.
+and writes AI-ML/reports/siena/training_evaluation/eda_report.md.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ SPLITS_DIR = SIENA_ROOT / "splits"
 QUALITY_DIR = SIENA_ROOT / "quality_reports"
 META_DIR = SIENA_ROOT / "metadata"
 VIS_DIR = REPO_ROOT / "AI-ML" / "visualizations" / "siena" / "eda"
-REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "stage2"
+REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "training_evaluation"
 
 SFREQ = 256.0
 BANDS = [("Delta\n0.5-4Hz", 0.5, 4.0), ("Theta\n4-8Hz", 4.0, 8.0), ("Alpha\n8-13Hz", 8.0, 13.0), ("Beta\n13-30Hz", 13.0, 30.0), ("Gamma\n30-40Hz", 30.0, 40.0)]

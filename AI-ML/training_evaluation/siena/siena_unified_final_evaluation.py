@@ -10,22 +10,24 @@ Also packages the best-performing Siena model into:
     AI-ML/models/siena/siena_model_config.json
 
 Deliverables:
-    AI-ML/reports/siena/stage2/siena_final_model_comparison.csv
-    AI-ML/reports/siena/stage2/siena_unified_comparison.csv
-    AI-ML/reports/siena/stage2/siena_model_comparison.csv
+    AI-ML/reports/siena/training_evaluation/siena_final_model_comparison.csv
+    AI-ML/reports/siena/training_evaluation/siena_unified_comparison.csv
+    AI-ML/reports/siena/training_evaluation/siena_model_comparison.csv
     AI-ML/visualizations/siena/eval/siena_roc_curves.png
     AI-ML/visualizations/siena/eval/siena_confusion_matrices.png
-    AI-ML/reports/siena/stage2/siena_final_evaluation_report.md
-    AI-ML/reports/siena/stage2/siena_unified_evaluation_report.md
+    AI-ML/reports/siena/training_evaluation/siena_final_evaluation_report.md
+    AI-ML/reports/siena/training_evaluation/siena_unified_evaluation_report.md
 """
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import pickle
 import shutil
 import sys
 from pathlib import Path
+from typing import Callable
 
 import joblib
 import matplotlib
@@ -46,10 +48,24 @@ from sklearn.metrics import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO_ROOT / "AI-ML" / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from phase3_features import extract_batch_features
+SIENA_DIR = Path(__file__).resolve().parent
+if str(SIENA_DIR) not in sys.path:
+    sys.path.insert(0, str(SIENA_DIR))
 from siena_dl_training import CNN1D, CNNLSTM, IN_CHANNELS, LightCNN1D
+
+
+def _load_extract_batch_features() -> Callable[[np.ndarray], np.ndarray]:
+    """Load extract_batch_features from AI-ML/src/phase3_features.py."""
+    mod_path = REPO_ROOT / "AI-ML" / "src" / "phase3_features.py"
+    spec = importlib.util.spec_from_file_location("phase3_features", mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.extract_batch_features
+
+
+extract_batch_features = _load_extract_batch_features()
 
 SIENA_ROOT = REPO_ROOT / "AI-ML" / "datasets" / "siena"
 FEAT_DIR = SIENA_ROOT / "features"
@@ -60,7 +76,7 @@ ML_DIR = REPO_ROOT / "AI-ML" / "models" / "siena" / "ml"
 DL_DIR = REPO_ROOT / "AI-ML" / "models" / "siena" / "dl"
 MODEL_ROOT = REPO_ROOT / "AI-ML" / "models" / "siena"
 VIS_DIR = REPO_ROOT / "AI-ML" / "visualizations" / "siena" / "eval"
-REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "stage2"
+REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "training_evaluation"
 
 
 def standardize_windows(X: np.ndarray) -> np.ndarray:

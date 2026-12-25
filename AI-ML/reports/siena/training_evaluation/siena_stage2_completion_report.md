@@ -52,7 +52,7 @@ All 10 Stage 2 tasks reproducing the CHB-MIT ML/DL pipeline on the verified **Si
 *Key insight:* While `LogisticRegression` scored highest on the small 2-patient validation set (`AUC=0.9587`), **`RandomForest` generalized dramatically better on the full 18.77 h unseen continuous test recordings** (`AUC=0.9081`, `5.59` FA/hr vs `20.13` FA/hr).
 
 ## 7. Model Packaging & Real Inference Testing (Task 9)
-- Packaged: `AI-ML/models/siena/siena_model_config.json`, `AI-ML/models/siena/ml/RandomForest.pkl`, `AI-ML/models/siena/Siena_best_model.pt` (`CNNLSTM`), `AI-ML/stage2/siena/siena_inference.py`, `AI-ML/models/siena/siena_model_usage.md`.
+- Packaged: `AI-ML/models/siena/siena_model_config.json`, `AI-ML/models/siena/ml/RandomForest.pkl`, `AI-ML/models/siena/Siena_best_model.pt` (`CNNLSTM`), `AI-ML/training_evaluation/siena/siena_inference.py`, `AI-ML/models/siena/siena_model_usage.md`.
 - Smoke tests on real held-out `PN06-1.npz` windows:
   - `SEIZURE` window → `prob=0.7957`, `is_seizure=True`, `prediction='SEIZURE'`
   - `NON_SEIZURE` window → `prob=0.1706`, `is_seizure=False`, `prediction='NON_SEIZURE'`
@@ -64,8 +64,8 @@ All 10 Stage 2 tasks reproducing the CHB-MIT ML/DL pipeline on the verified **Si
 4. **Research disclaimer:** Academic research prototype, not a clinically validated diagnostic device.
 
 ## 9. Complete Deliverables Index
-- **Scripts (`AI-ML/stage2/siena/`):** `siena_dataset_validation.py`, `complete_siena_eda.py`, `siena_feature_extraction.py`, `siena_ml_training.py`, `siena_dl_training.py`, `siena_unified_final_evaluation.py`, `siena_inference.py`
+- **Scripts (`AI-ML/training_evaluation/siena/`):** `siena_dataset_validation.py`, `complete_siena_eda.py`, `siena_feature_extraction.py`, `siena_ml_training.py`, `siena_dl_training.py`, `siena_unified_final_evaluation.py`, `siena_inference.py`
 - **Features & splits:** `AI-ML/datasets/siena/features/siena_{train,val,test}_features.csv`, `scaler.joblib`, `selector.joblib`, `selected_features.json`, `AI-ML/datasets/siena/splits/siena_split_manifest.csv`
 - **Models:** `AI-ML/models/siena/ml/{LogisticRegression,RandomForest,SVM}.pkl`, `siena_ml_comparison.csv`, `AI-ML/models/siena/dl/{Siena_CNN1D,Siena_CNNLSTM,Siena_LightCNN1D}.pt`, `siena_dl_training_history.csv`, `AI-ML/models/siena/{Siena_best_model.pt,siena_model_config.json,siena_model_usage.md}`
 - **Visualizations:** `11` EDA PNGs (`AI-ML/visualizations/siena/eda/`), `3` Eval PNGs (`AI-ML/visualizations/siena/eval/`)
-- **Reports (`AI-ML/reports/siena/stage2/`):** `siena_dataset_validation_report.md`, `siena_split_audit_report.md`, `eda_report.md`, `siena_feature_extraction_report.md`, `siena_final_model_comparison.csv`, `siena_unified_comparison.csv`, `siena_model_comparison.csv`, `siena_final_evaluation_report.md`, `siena_unified_evaluation_report.md`, `siena_stage2_completion_report.md`
+- **Reports (`AI-ML/reports/siena/training_evaluation/`):** `siena_dataset_validation_report.md`, `siena_split_audit_report.md`, `eda_report.md`, `siena_feature_extraction_report.md`, `siena_final_model_comparison.csv`, `siena_unified_comparison.csv`, `siena_model_comparison.csv`, `siena_final_evaluation_report.md`, `siena_unified_evaluation_report.md`, `siena_stage2_completion_report.md`

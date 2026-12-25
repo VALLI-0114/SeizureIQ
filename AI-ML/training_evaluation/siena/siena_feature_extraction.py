@@ -17,9 +17,10 @@ Note on scaling consistency:
 
 from __future__ import annotations
 
+import importlib.util
 import json
-import sys
 from pathlib import Path
+from typing import Callable
 
 import joblib
 import numpy as np
@@ -28,14 +29,26 @@ from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.preprocessing import StandardScaler
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO_ROOT / "AI-ML" / "src"))
-from phase3_features import FEATURE_NAMES, extract_batch_features
+
+
+def _load_phase3_features() -> tuple[list[str], Callable[[np.ndarray], np.ndarray]]:
+    """Load FEATURE_NAMES and extract_batch_features from AI-ML/src/phase3_features.py."""
+    mod_path = REPO_ROOT / "AI-ML" / "src" / "phase3_features.py"
+    spec = importlib.util.spec_from_file_location("phase3_features", mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return list(mod.FEATURE_NAMES), mod.extract_batch_features
+
+
+FEATURE_NAMES, extract_batch_features = _load_phase3_features()
 
 SIENA_ROOT = REPO_ROOT / "AI-ML" / "datasets" / "siena"
 FEAT_DIR = SIENA_ROOT / "features"
 SPLITS_DIR = SIENA_ROOT / "splits"
 QUALITY_DIR = SIENA_ROOT / "quality_reports"
-REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "stage2"
+REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "training_evaluation"
 
 
 def standardize_windows(X: np.ndarray) -> np.ndarray:

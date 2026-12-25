@@ -7,20 +7,35 @@ frequency, and finiteness; applies exact training-time normalization.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import pickle
-import sys
 from pathlib import Path
+from typing import Callable
 
 import joblib
 import numpy as np
 import torch
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO_ROOT / "AI-ML" / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from phase3_features import extract_batch_features
+SIENA_STAGE2_DIR = Path(__file__).resolve().parent
+if str(SIENA_STAGE2_DIR) not in __import__("sys").path:
+    __import__("sys").path.insert(0, str(SIENA_STAGE2_DIR))
 from siena_dl_training import CNN1D, CNNLSTM, LightCNN1D
+
+
+def _load_extract_batch_features() -> Callable[[np.ndarray], np.ndarray]:
+    """Load extract_batch_features from AI-ML/src/phase3_features.py cleanly."""
+    mod_path = REPO_ROOT / "AI-ML" / "src" / "phase3_features.py"
+    spec = importlib.util.spec_from_file_location("phase3_features", mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.extract_batch_features
+
+
+extract_batch_features = _load_extract_batch_features()
 
 DEFAULT_CONFIG = REPO_ROOT / "AI-ML" / "models" / "siena" / "siena_model_config.json"
 

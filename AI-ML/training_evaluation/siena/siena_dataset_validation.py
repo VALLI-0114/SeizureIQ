@@ -6,9 +6,9 @@ Explicitly documents channel format difference vs CHB-MIT:
       We do NOT fabricate or silently drop channels; both formats are documented transparently.
 
 Outputs:
-    AI-ML/reports/siena/stage2/siena_dataset_validation_report.md
+    AI-ML/reports/siena/training_evaluation/siena_dataset_validation_report.md
     AI-ML/datasets/siena/splits/siena_split_manifest.csv
-    AI-ML/reports/siena/stage2/siena_split_audit_report.md
+    AI-ML/reports/siena/training_evaluation/siena_split_audit_report.md
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ PROC_DIR = SIENA_ROOT / "processed"
 SPLITS_DIR = SIENA_ROOT / "splits"
 QUALITY_DIR = SIENA_ROOT / "quality_reports"
 META_DIR = SIENA_ROOT / "metadata"
-REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "stage2"
+REPORT_DIR = REPO_ROOT / "AI-ML" / "reports" / "siena" / "training_evaluation"
 
 
 def main() -> int:

@@ -22,7 +22,7 @@
 import numpy as np
 from pathlib import Path
 import sys
-sys.path.insert(0, "AI-ML/stage2/siena")
+sys.path.insert(0, "AI-ML/training_evaluation/siena")
 from siena_inference import SienaSeizurePredictor
 
 predictor = SienaSeizurePredictor()
@@ -34,7 +34,7 @@ print(result)
 
 ## 4. Smoke Test Command & Verified Output
 ```powershell
-python AI-ML/stage2/siena/siena_inference.py
+python AI-ML/training_evaluation/siena/siena_inference.py
 ```
 - Real `SEIZURE` window (`PN06-1.npz`): `prob=0.7957`, `prediction='SEIZURE'`
 - Real `NON_SEIZURE` window (`PN06-1.npz`): `prob=0.1706`, `prediction='NON_SEIZURE'`
