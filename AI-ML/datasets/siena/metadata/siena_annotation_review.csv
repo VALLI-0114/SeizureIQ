@@ -1,0 +1,27 @@
+patient_id,recording_filename,seizure_id,severity,issues,raw_onset,raw_offset,raw_reg_start,raw_reg_end,notes,recommended_action
+PN00,PN00-1.edf,PN00_SZ1,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),19.58.36,19.59.46,19.39.33,20.22.58,,Confirm normalized alias/timestamp matches EDF header
+PN00,PN00-2.edf,PN00_SZ2,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),02.38.37,02.39.31,02.18.17,02.56.19,,Confirm normalized alias/timestamp matches EDF header
+PN00,PN00-3.edf,PN00_SZ3,BLOCKING_MANUAL_REVIEW,DURATION_MISMATCH(-20.0s);OFFSET_EXCEEDS_EDF_DURATION(4425.0>2509.0s);OFFSET_EXCEEDS_REG_DURATION(4425.0>2489.0s),18.28.29,19.29.29,18.15.44,18.57.13,,Hold recording from automatic labeling until clinician/author verifies exact timestamp
+PN00,PN00-4.edf,PN00_SZ4,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),21.08.29,21.09.43,20.51.43,21.26.25,,Confirm normalized alias/timestamp matches EDF header
+PN00,PN00-5.edf,PN00_SZ5,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),22.37.08,22.38.15,22.22.04,22.57.27,,Confirm normalized alias/timestamp matches EDF header
+PN01,PN01-1.edf,PN01_SZ1,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),21:51:02,21.51.56,19.00.44,08.29.41,FILENAME_ALIAS_SINGLE_EDF: 'PN01.edf' -> 'PN01-1.edf',Confirm normalized alias/timestamp matches EDF header
+PN01,PN01-1.edf,PN01_SZ2,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),07.53.17,07.54.31,19.00.44,08.29.41,FILENAME_ALIAS_SINGLE_EDF: 'PN01.edf' -> 'PN01-1.edf',Confirm normalized alias/timestamp matches EDF header
+PN03,PN03-1.edf,PN03_SZ1,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),09.29.10,09.31.01,22.44.37,11.41.34,,Confirm normalized alias/timestamp matches EDF header
+PN03,PN03-2.edf,PN03_SZ2,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),07.13.05,07.15.18,21.31.04,08.47.04,,Confirm normalized alias/timestamp matches EDF header
+PN05,PN05-2.edf,PN05_SZ2,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),08.45.25,08.46.00,06.46.02,09.19.47,,Confirm normalized alias/timestamp matches EDF header
+PN05,PN05-3.edf,PN05_SZ3,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s);START_TIME_MISMATCH_VS_EDF_HDR(10.0s),07.55.19,07.55.49,06.01.23,08.06.57,,Confirm normalized alias/timestamp matches EDF header
+PN05,PN05-4.edf,PN05_SZ4,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),07.38.43,07.39.22,06.38.35,08.00.23,,Confirm normalized alias/timestamp matches EDF header
+PN06,PN06-1.edf,PN06_SZ1,INFO_OR_WARNING,NORMALIZED_TYPO_OR_ALIAS,05.54.25,05.55.29,04.21.22,07.01.37,FILENAME_TYPO_O_VS_0: 'PNO6-1.edf' -> 'PN06-1.edf',Confirm normalized alias/timestamp matches EDF header
+PN06,PN06-2.edf,PN06_SZ2,INFO_OR_WARNING,NORMALIZED_TYPO_OR_ALIAS,23.39.09,23.40.18,21.11.29,00.41.49,FILENAME_TYPO_O_VS_0: 'PNO6-2.edf' -> 'PN06-2.edf',Confirm normalized alias/timestamp matches EDF header
+PN06,PN06-3.edf,PN06_SZ3,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),08.10.26,08.11.08,06.25.51,08.41.51,,Confirm normalized alias/timestamp matches EDF header
+PN06,PN06-4.edf,PN06_SZ4,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),12.55.08,12.56.11,11.16.09,13.12.54,FILENAME_TYPO_O_VS_0: 'PNO6-4.edf' -> 'PN06-4.edf',Confirm normalized alias/timestamp matches EDF header
+PN06,PN06-5.edf,PN06_SZ5,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),14.44.24,14.45.08,13.24.41,15.04.43,,Confirm normalized alias/timestamp matches EDF header
+PN07,PN07-1.edf,PN07_SZ1,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),05.25.49,05.26.51,23.18.10,08.01.58,"Electrodes involved at start of seizure: F3-C3, P3, T5, Cp5",Confirm normalized alias/timestamp matches EDF header
+PN09,PN09-2.edf,PN09_SZ2,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),17.00.56,17.01.55,15.02.09,17.21.02,,Confirm normalized alias/timestamp matches EDF header
+PN09,PN09-3.edf,PN09_SZ3,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),16.20.44,16.21.48,14.20.23,16.34.28,,Confirm normalized alias/timestamp matches EDF header
+PN10,PN10-1.edf,PN10_SZ1,INFO_OR_WARNING,DURATION_MISMATCH(-20.0s),07.45.50,07.46.59,05.40.05,08.26.07,,Confirm normalized alias/timestamp matches EDF header
+PN10,PN10-2.edf,PN10_SZ2,BLOCKING_MANUAL_REVIEW,SZ_END_AMBIGUOUS;DURATION_MISMATCH(-20.0s),11.40.13,11.41.04 opure 11.40.43,09.30.15,11.52.29,,Hold recording from automatic labeling until clinician/author verifies exact timestamp
+PN10,PN10-3.edf,PN10_SZ3,BLOCKING_MANUAL_REVIEW,SZ_START_AMBIGUOUS,15.43.53 (CLINICAL ONSET); 15.43.59 (ELECTRIC ONSET),15.45.02,13.33.18,15.58.31,,Hold recording from automatic labeling until clinician/author verifies exact timestamp
+PN11,PN11-1.edf,PN11_SZ1,INFO_OR_WARNING,NORMALIZED_TYPO_OR_ALIAS,13.37.19,13.38.14,11.31.25,13.56.02,FILENAME_ALIAS_SINGLE_EDF: 'PN11-.edf' -> 'PN11-1.edf',Confirm normalized alias/timestamp matches EDF header
+PN12,PN12-1.2.edf,PN12_SZ1,INFO_OR_WARNING,NORMALIZED_TYPO_OR_ALIAS,16:13.23,16.14.26,15.51.31,18.34.25,,Confirm normalized alias/timestamp matches EDF header
+PN14,PN14-3.edf,PN14_SZ3,BLOCKING_MANUAL_REVIEW,DURATION_MISMATCH(10800.0s);START_TIME_MISMATCH_VS_EDF_HDR(-10800.0s),21.10.05,21.10.46,16.17.45,06.57.40,,Hold recording from automatic labeling until clinician/author verifies exact timestamp

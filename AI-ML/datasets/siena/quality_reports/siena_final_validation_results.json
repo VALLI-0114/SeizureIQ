@@ -1,0 +1,92 @@
+{
+  "overall_status": "PASS",
+  "total_checks": 14,
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "source_inventory_and_edf_readability",
+      "status": "PASS",
+      "critical": true,
+      "detail": "41 inventoried EDFs, 0 unreadable/missing"
+    },
+    {
+      "check": "recording_disposition_completeness",
+      "status": "PASS",
+      "critical": true,
+      "detail": "counts={'VERIFIED': 40, 'EXCLUDED_WITH_JUSTIFICATION': 1}, unresolved=[]"
+    },
+    {
+      "check": "sha256_checksum_verification",
+      "status": "PASS",
+      "critical": true,
+      "detail": "58/58 PASS"
+    },
+    {
+      "check": "processed_inventory_parity",
+      "status": "PASS",
+      "critical": true,
+      "detail": "40 NPZs vs 40 VERIFIED recs (missing=[], extra=[])"
+    },
+    {
+      "check": "npz_readability_and_nonempty",
+      "status": "PASS",
+      "critical": true,
+      "detail": "bad_load=[], empty=[]"
+    },
+    {
+      "check": "signal_dimensions_and_sfreq",
+      "status": "PASS",
+      "critical": true,
+      "detail": "bad_shape=[], bad_sfreq=[], bad_ch=[]"
+    },
+    {
+      "check": "finite_values",
+      "status": "PASS",
+      "critical": true,
+      "detail": "nonfinite_files=[]"
+    },
+    {
+      "check": "label_validity_and_cfg_version",
+      "status": "PASS",
+      "critical": true,
+      "detail": "bad_lbl=[], bad_cfg=[], labels={-1: 83, 0: 100417, 1: 519}"
+    },
+    {
+      "check": "unique_global_window_ids",
+      "status": "PASS",
+      "critical": true,
+      "detail": "101019 unique IDs, 0 duplicates"
+    },
+    {
+      "check": "patient_representation",
+      "status": "PASS",
+      "critical": true,
+      "detail": "14/14 patients represented"
+    },
+    {
+      "check": "window_quality_manifest_and_exclusions",
+      "status": "PASS",
+      "critical": true,
+      "detail": "manifest_rows=101019/101019, leaked_all_zero=0, leaked_boundary=0"
+    },
+    {
+      "check": "metadata_and_config_finalization",
+      "status": "PASS",
+      "critical": true,
+      "detail": "stale_extended_channel_tags=0, provisional_config_comment=False"
+    },
+    {
+      "check": "patient_holdout_split_integrity",
+      "status": "PASS",
+      "critical": true,
+      "detail": "pt_overlap=0, rec_overlap=0, coverage=40/40"
+    },
+    {
+      "check": "lopo_cv_manifest_integrity",
+      "status": "PASS",
+      "critical": true,
+      "detail": "folds=14, leaky_folds=0"
+    }
+  ]
+}

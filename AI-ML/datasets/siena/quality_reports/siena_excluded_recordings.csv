@@ -1,0 +1,2 @@
+patient_id,recording_id,filename,status,reason
+PN00,PN00-3,PN00-3.edf,EXCLUDED_WITH_JUSTIFICATION,Annotation lists impossible offset '19.29.29' (4425s > EDF duration 2509s). Extended EEG plot (PN00-3_extended.png) shows ongoing high-amplitude rhythmic ictal activity past the hypothesized typo '18.29.29' (825s) with gradual attenuation through ~885-925s and no corroborated clinician endpoint. Excluded rather than fabricating an unverified offset.

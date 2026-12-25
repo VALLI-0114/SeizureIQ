@@ -1,0 +1,6 @@
+patient_id,recording_id,filename,orig_sfreq_hz,out_sfreq_hz,n_channels,n_windows,seizure_windows,non_seizure_windows,boundary_windows,shape_ok,nonfinite_windows,notch_50hz_psd_ratio,notch_50hz_applied,flatline_windows,high_amp_windows,extreme_amp_windows,noisy_windows,discontinuity_jumps,max_abs_uv,median_rms_uv,recording_quality_flag,processing_time_sec,ram_avail_before_mb,ram_avail_after_mb,npz_size_mb,status
+PN00,PN00-1,PN00-1.edf,512.0,256.0,19,525,13,510,2,True,0,1.298,False,0,6,0,15,0,1326.523,12.78,WARNING,4.93,6595.8,6485.0,48.78,PASS
+PN06,PN06-1,PN06-1.edf,512.0,256.0,19,1923,12,1909,2,True,0,4.012,True,0,50,22,9,42,4383.492,10.288,MANUAL_REVIEW,16.79,6422.0,6197.1,178.67,PASS
+PN10,PN10-1,PN10-1.edf,512.0,256.0,19,1996,13,1982,1,True,0,1.371,False,0,44,9,734,366,5646.079,9.7,MANUAL_REVIEW,24.52,6044.0,5986.6,185.46,PASS
+PN12,PN12-1.2,PN12-1.2.edf,512.0,256.0,19,1954,25,1927,2,True,0,0.906,False,0,66,8,699,87,3557.321,12.158,MANUAL_REVIEW,31.31,5978.5,5889.1,181.56,PASS
+PN14,PN14-1,PN14-1.edf,512.0,256.0,19,1573,4,1567,2,True,0,1.11,False,0,49,7,131,29,2184.394,10.154,MANUAL_REVIEW,27.28,5907.8,5775.6,146.15,PASS

@@ -1,0 +1,4 @@
+class_name,label,window_count,pct_of_total
+SEIZURE,1,519,0.5138
+NON_SEIZURE,0,100417,99.4041
+UNCERTAIN_BOUNDARY,-1,83,0.0822

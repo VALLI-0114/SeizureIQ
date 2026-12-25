@@ -1,0 +1,94 @@
+# SeizureIQ — Siena Scalp EEG Preprocessing Configuration
+# Status: FINALIZED (validated by 5-recording pilot + full Task 1 QA audit)
+config_version: "siena-v1.0.0-prep-1"
+
+dataset:
+  name: Siena Scalp EEG
+  version: "1.0.0"
+  source_url: "https://physionet.org/content/siena-scalp-eeg/1.0.0/"
+  doi: "10.13026/5d4a-j060"
+  license: "CC BY 4.0"
+  sampling_frequency_original: 512
+  target_sampling_frequency: 256
+
+channels:
+  # Default strategy: dataset-specific common scalp EEG channels (populated/verified after channel audit)
+  mode: "siena_common_eeg"
+  exclude_non_eeg: true
+  allow_interpolation: false
+  # Verified common channels will be synchronized from siena_channel_mapping.csv
+
+filtering:
+  enabled: true
+  highpass_hz: 0.5
+  lowpass_hz: 40.0
+  implementation: scipy_signal_sos
+  filter_type: butterworth
+  order: 4
+  zero_phase: true
+
+resampling:
+  enabled: true
+  method: scipy_signal_resample_poly
+  anti_aliasing: true
+  # Exact rational factor (target / original) applied after bandpass+notch when original != target
+
+notch:
+  enabled: conditional
+  frequencies: [50]
+  bandwidth_hz: 2.0
+  # Conditional trigger: apply notch iff PSD power ratio in [f0-1, f0+1] vs flanking bands exceeds threshold
+  psd_ratio_threshold: 3.0
+  flank_hz: 4.0
+
+windowing:
+  window_seconds: 5
+  overlap_seconds: 0
+  boundary_policy: uncertain
+
+labeling:
+  # 0 = NON_SEIZURE (only when recording annotation coverage is VERIFIED)
+  # 1 = SEIZURE (fully contained inside verified seizure interval)
+  # -1 = UNCERTAIN_BOUNDARY (partially overlaps seizure onset/offset)
+  # -2 = UNVERIFIED_OR_HELD (missing/malformed/ambiguous annotation)
+  require_verified_annotation_for_negative: true
+  boundary_label: -1
+  seizure_label: 1
+  non_seizure_label: 0
+  held_label: -2
+
+quality:
+  check_nonfinite: true
+  check_flatline: true
+  check_constant_channel: true
+  check_high_amplitude: true
+  check_peak_to_peak: true
+  check_excessive_variance: true
+  check_noisy_channels: true
+  check_discontinuities: true
+  automatic_signal_deletion: false
+  # Provisional thresholds (in microvolts, µV); refined/confirmed during pilot validation
+  flatline_std_uv: 0.1
+  high_amplitude_abs_uv: 500.0
+  extreme_amplitude_abs_uv: 1500.0
+  max_peak_to_peak_uv: 2000.0
+  excessive_variance_uv2: 100000.0
+  noisy_channel_hf_ratio: 0.35
+  manual_review_flagged_pct: 20.0
+
+output:
+  format: npz
+  # Uncompressed NPZ chosen after benchmarking PN01-1.edf (13.5 h):
+  # float32 EEG is high-entropy, so zlib saved only ~14% (810 vs 945 MiB)
+  # while slowing writes by >50x. Uncompressed uses ~9 GiB total of 200+ GiB free.
+  compression: false
+  dtype: float32
+  preserve_metadata: true
+  deterministic: true
+
+splitting:
+  strategy: patient_independent
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42
