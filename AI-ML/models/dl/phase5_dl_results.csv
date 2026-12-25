@@ -1,0 +1,4 @@
+model,val_auc,val_f1,val_precision,val_recall,val_acc,train_time_sec
+CNNLSTM,0.7924,0.4653,0.4196,0.5222,0.8364,103.03
+CNN1D,0.7507,0.4615,0.4937,0.4333,0.8621,118.21
+LightCNN1D,0.6567,0.375,0.367,0.3833,0.8258,27.87

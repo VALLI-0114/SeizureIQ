@@ -1,0 +1,15 @@
+{
+  "model_name": "CNNLSTM",
+  "checkpoint_path": "AI-ML/models/dl/CNNLSTM.pt",
+  "channels": 18,
+  "sfreq_hz": 256,
+  "window_sec": 5,
+  "samples_per_window": 1280,
+  "bandpass_hz": [
+    0.5,
+    40.0
+  ],
+  "notch_hz": 60.0,
+  "threshold": 0.5,
+  "smoothing_windows": 3
+}
